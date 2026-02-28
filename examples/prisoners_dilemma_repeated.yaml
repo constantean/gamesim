@@ -1,0 +1,20 @@
+type: repeated
+name: "Repeated Prisoner's Dilemma"
+horizon: 50
+discount_factor: 0.9
+
+stage_game:
+  type: normal_form
+  name: "Prisoner's Dilemma (Stage)"
+  zero_sum: false
+  symmetric: true
+  players:
+    - {id: 0, name: "Alice", strategies: [C, D]}
+    - {id: 1, name: "Bob",   strategies: [C, D]}
+  # payoff_matrix.data[i][j] = [u_Alice, u_Bob]
+  # C=Cooperate, D=Defect
+  # (C,C)→(3,3), (C,D)→(0,5), (D,C)→(5,0), (D,D)→(1,1)
+  payoff_matrix:
+    data:
+      - [[3, 3], [0, 5]]   # Alice plays C
+      - [[5, 0], [1, 1]]   # Alice plays D

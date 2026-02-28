@@ -1,0 +1,26 @@
+type: cooperative
+name: "Three-Player Glove Game"
+
+players:
+  - {id: 0, name: "Alice"}
+  - {id: 1, name: "Bob"}
+  - {id: 2, name: "Carol"}
+
+# v(S): value of coalition S
+# Classic glove game: Alice has left glove, Bob & Carol have right gloves.
+# A pair of gloves (one left + one right) is worth 1.
+# Single player: 0 (one glove useless alone)
+# {Alice, Bob}: 1 pair → value 1
+# {Alice, Carol}: 1 pair → value 1
+# {Bob, Carol}: 0 pairs (both right gloves) → value 0
+# {Alice, Bob, Carol}: best = 1 pair, spare right glove → value 1
+# Shapley values: Alice = 2/3, Bob = 1/6, Carol = 1/6
+coalition_values:
+  "{}": 0
+  "{0}": 0
+  "{1}": 0
+  "{2}": 0
+  "{0,1}": 1
+  "{0,2}": 1
+  "{1,2}": 0
+  "{0,1,2}": 1

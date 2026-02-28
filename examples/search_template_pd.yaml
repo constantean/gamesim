@@ -1,0 +1,50 @@
+# Search template: Prisoner's Dilemma payoff parameter optimisation
+# Find T, R, P, S values (Temptation, Reward, Punishment, Sucker) that
+# maximise the focal player's utility at Nash equilibrium.
+#
+# PD constraints: T > R > P > S and 2R > T + S
+
+game_type: normal_form
+name: "PD Parameter Search"
+
+focal_player: 0
+concept: nash
+objective: focal_utility
+sim_runs: 200
+ideal_predicate: "payoffs[0] >= R"
+
+players:
+  - {id: 0, name: "Alice", strategies: [C, D]}
+  - {id: 1, name: "Bob",   strategies: [C, D]}
+
+# payoff_template: Python expression evaluated with T, R, P, S as parameters
+# Returns list of shape (2, 2, 2): payoffs[alice_action][bob_action][player]
+payoff_template: |
+  [
+    [[R, R], [S, T]],
+    [[T, S], [P, P]]
+  ]
+
+parameters:
+  T:
+    type: float
+    range: [3.0, 8.0]
+    step: 0.5
+  R:
+    type: float
+    range: [2.0, 5.0]
+    step: 0.5
+  P:
+    type: float
+    range: [0.5, 2.5]
+    step: 0.5
+  S:
+    type: float
+    range: [-1.0, 1.0]
+    step: 0.5
+
+constraints:
+  - "T > R"
+  - "R > P"
+  - "P > S"
+  - "2 * R > T + S"

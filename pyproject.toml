@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gamesim"
+version = "0.1.0"
+description = "Game Theory Simulation & Equilibrium Search Engine"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "click>=8.1",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+gamesim = "gamesim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["gamesim*"]

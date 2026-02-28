@@ -1,0 +1,16 @@
+type: normal_form
+name: "Matching Pennies"
+zero_sum: true
+symmetric: false
+
+players:
+  - {id: 0, name: "Row", strategies: [H, T]}
+  - {id: 1, name: "Col", strategies: [H, T]}
+
+# payoff_matrix.data[i][j] = [u_Row, u_Col]
+# Row=H, Col=H → Row wins (+1); Row=H, Col=T → Row loses (-1)
+# Row=T, Col=H → Row loses (-1); Row=T, Col=T → Row wins (+1)
+payoff_matrix:
+  data:
+    - [[1, -1], [-1, 1]]   # Row plays H
+    - [[-1, 1], [1, -1]]   # Row plays T

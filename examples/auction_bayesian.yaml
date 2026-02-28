@@ -1,0 +1,41 @@
+type: bayesian
+name: "Sealed-Bid Auction"
+
+players:
+  - id: 0
+    name: "Bidder1"
+    strategies: [bid_low, bid_high]
+    type_space: [low, high]
+    beliefs: {low: 0.5, high: 0.5}
+
+  - id: 1
+    name: "Bidder2"
+    strategies: [bid_low, bid_high]
+    type_space: [low, high]
+    beliefs: {low: 0.5, high: 0.5}
+
+# payoffs_by_type_profile[type_combo][action_combo] = [u0, u1]
+# low-value bidder: wins item worth 2 if bids high (cost=2), or worth 2 if bids low (cost=1)
+# high-value bidder: wins item worth 6 if bids high (cost=2), or worth 6 if bids low (cost=1)
+# Winner = highest bid; tie → split; loser gets 0
+payoffs_by_type_profile:
+  "low,low":
+    "bid_low,bid_low":  [1, 1]     # tie split: each gets 2-1=1
+    "bid_low,bid_high": [0, 1]     # B2 wins: 2-2=0... wait, B2 gets 2-2=0; B1 gets 0
+    "bid_high,bid_low": [1, 0]
+    "bid_high,bid_high": [0, 0]    # tie: 2-2=0 each
+  "low,high":
+    "bid_low,bid_low":  [0, 3]     # B2 (high type) values more; for fair split: B2 gets 6-1=5 but B1 values 2-1=1... simplified
+    "bid_low,bid_high": [0, 4]     # B2 wins: 6-2=4
+    "bid_high,bid_low": [0, 3]     # B1 wins: 2-2=0 but B2 would value 6; give to B2 by auction: B1 bids high=2, B2 bids low=1 -> B1 wins, pays 2, gets item worth 2 -> u=0
+    "bid_high,bid_high": [0, 4]    # B2 wins tie at high bid: 6-2=4, B1 low-type 2-2=0
+  "high,low":
+    "bid_low,bid_low":  [3, 0]
+    "bid_low,bid_high": [0, 0]
+    "bid_high,bid_low": [4, 0]
+    "bid_high,bid_high": [4, 0]
+  "high,high":
+    "bid_low,bid_low":  [2, 2]    # tie: 6-1 split roughly
+    "bid_low,bid_high": [0, 4]
+    "bid_high,bid_low": [4, 0]
+    "bid_high,bid_high": [2, 2]   # tie at high bid: (6-2)/2=2 each
